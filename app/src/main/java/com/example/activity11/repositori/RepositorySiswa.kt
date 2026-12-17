@@ -3,6 +3,7 @@ package com.example.activity11.repositori
 import com.example.activity11.modeldata.Siswa
 import com.google.firebase.firestore.FirebaseFirestore
 
+
 interface RepositorySiswa {
     suspend fun getDataSiswa(): List<Siswa>
     suspend fun postDataSiswa(siswa: Siswa)
