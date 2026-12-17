@@ -2,7 +2,7 @@ package com.example.activity11.repositori
 
 import com.example.activity11.modeldata.Siswa
 import com.google.firebase.firestore.FirebaseFirestore
-
+import kotlinx.coroutines.tasks.await
 
 interface RepositorySiswa {
     suspend fun getDataSiswa(): List<Siswa>
@@ -18,15 +18,15 @@ class FirebaseRepositorySiswa : RepositorySiswa {
 
     override suspend fun getDataSiswa(): List<Siswa> {
         return try {
-            collection.get().await().documents.map {doc ->
+            collection.get().await().documents.map { doc ->
                 Siswa(
-                    id = doc.getLong("id")?.toLong() ?: 0,
+                    id = doc.getLong("id")?.toLong() ?: 0L,
                     nama = doc.getString("nama") ?: "",
                     alamat = doc.getString("alamat") ?: "",
                     telpon = doc.getString("telpon") ?: ""
                 )
             }
-        } catch (e: Exception){
+        } catch (e: Exception) {
             emptyList()
         }
     }
@@ -34,7 +34,7 @@ class FirebaseRepositorySiswa : RepositorySiswa {
     override suspend fun postDataSiswa(siswa: Siswa) {
         val docRef = if (siswa.id == 0L) collection.document() else collection.document(siswa.id.toString())
         val data = hashMapOf(
-            "id" to (siswa.id.takeIf { it != 0L } ?: docRef.id.hashCode()),
+            "id" to (siswa.id.takeIf { it != 0L } ?: docRef.id.hashCode().toLong()),
             "nama" to siswa.nama,
             "alamat" to siswa.alamat,
             "telpon" to siswa.telpon
@@ -45,9 +45,9 @@ class FirebaseRepositorySiswa : RepositorySiswa {
     override suspend fun getSatuSiswa(id: Long): Siswa? {
         return try {
             val query = collection.whereEqualTo("id", id).get().await()
-            query.documents.firstOrNull()?.let {doc ->
+            query.documents.firstOrNull()?.let { doc ->
                 Siswa(
-                    id = doc.getLong("id")?.toLong() ?: 0,
+                    id = doc.getLong("id")?.toLong() ?: 0L,
                     nama = doc.getString("nama") ?: "",
                     alamat = doc.getString("alamat") ?: "",
                     telpon = doc.getString("telpon") ?: ""
@@ -55,6 +55,7 @@ class FirebaseRepositorySiswa : RepositorySiswa {
             }
         } catch (e: Exception) {
             println("Gagal baca data siswa : ${e.message}")
+            null
         }
     }
 
@@ -76,7 +77,7 @@ class FirebaseRepositorySiswa : RepositorySiswa {
 
     override suspend fun hapusSatuSiswa(id: Long) {
         val docQuery = collection.whereEqualTo("id", id).get().await()
-        val docId = docQuery.documents.firstOrNull()?.id?: return
+        val docId = docQuery.documents.firstOrNull()?.id ?: return
         collection.document(docId).delete().await()
     }
 }
