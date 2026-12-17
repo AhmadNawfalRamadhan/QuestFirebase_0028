@@ -14,14 +14,20 @@ data class DetailSiswa(
     val telpon: String = ""
 )
 
+typealias DetailsSiswa = DetailSiswa
+
 fun DetailSiswa.toDataSiswa(): Siswa = Siswa(id, nama, alamat, telpon)
 fun Siswa.toDetailSiswa(): DetailSiswa = DetailSiswa(id, nama, alamat, telpon)
 
 data class UIStateSiswa(
     val detailSiswa: DetailSiswa = DetailSiswa(),
-    val isEntryvalid: Boolean = false
-)
-fun Siswa.toUiStateSiswa(isEntryvalid: Boolean = false): UIStateSiswa = UIStateSiswa(
+    val isEntryValid: Boolean = false
+) {
+    val detailsSiswa: DetailSiswa get() = detailSiswa
+    val isEntryvalid: Boolean get() = isEntryValid
+}
+
+fun Siswa.toUiStateSiswa(isEntryValid: Boolean = false): UIStateSiswa = UIStateSiswa(
     detailSiswa = this.toDetailSiswa(),
-    isEntryvalid = isEntryvalid
+    isEntryValid = isEntryValid
 )
