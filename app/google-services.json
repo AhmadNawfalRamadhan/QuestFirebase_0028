@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "720159219776",
+    "project_id": "activity11-be2a4",
+    "storage_bucket": "activity11-be2a4.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:720159219776:android:b311d9ded188c6ce34ffa5",
+        "android_client_info": {
+          "package_name": "com.example.activity11"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB7HSWkKRAN9ndC3W-TDKAdW4d85hVPkco"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
