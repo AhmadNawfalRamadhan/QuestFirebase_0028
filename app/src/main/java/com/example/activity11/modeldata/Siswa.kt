@@ -21,3 +21,7 @@ data class UIStateSiswa(
     val detailSiswa: DetailSiswa = DetailSiswa(),
     val isEntryvalid: Boolean = false
 )
+fun Siswa.toUiStateSiswa(isEntryvalid: Boolean = false): UIStateSiswa = UIStateSiswa(
+    detailSiswa = this.toDetailSiswa(),
+    isEntryvalid = isEntryvalid
+)
