@@ -9,9 +9,8 @@ activityCompose = "1.13.0"
 kotlin = "2.2.10"
 composeBom = "2026.02.01"
 
-firebase-bom = "1.13.0"
-coroutines-play-services = "1.11.0"
-firebaseFirestoreKtx = "27.3.0"
+firebase-bom = "33.9.0"
+coroutines-play-services = "1.10.1"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
@@ -34,10 +33,9 @@ lifecycle-runtime-compose = { module = "androidx.lifecycle:lifecycle-runtime-com
 navigation-compose = { module = "androidx.navigation:navigation-compose", version = "2.10.2"}
 
 firebase-bom = { module = "com.google.firebase:firebase-bom", version.ref = "firebase-bom"}
-firebase-fireatore = { module = "com.google.firebase:firebase-firestore"}
+firebase-firestore = { module = "com.google.firebase:firebase-firestore"}
 firebase-analytics = { module = "com.google.firebase:firebase-analytics" }
 coroutines-play-services = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-play-services", version.ref = "coroutines-play-services" }
-firebase-firestore-ktx = { group = "com.google.firebase", name = "firebase-firestore-ktx", version.ref = "firebaseFirestoreKtx" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
