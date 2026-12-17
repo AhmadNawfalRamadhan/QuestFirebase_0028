@@ -49,10 +49,9 @@ dependencies {
     implementation(libs.androidx.lifecycle.runtime.ktx)
 
     implementation(platform(libs.firebase.bom))
-    implementation(libs.firebase.fireatore)
+    implementation(libs.firebase.firestore)
     implementation(libs.firebase.analytics)
     implementation(libs.coroutines.play.services)
-    implementation(libs.firebase.firestore.ktx)
 
     implementation(libs.navigation.compose)
 
